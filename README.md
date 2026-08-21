@@ -14,27 +14,44 @@
 
 ---
 
-# 📖 Overview
+## 📋 Table of Contents
 
-This project demonstrates how to build a conversational AI assistant powered by the Retrieval-Augmented Generation (RAG) architecture.
-
-Instead of relying only on the knowledge stored inside the language model, the chatbot first retrieves the most relevant FAQ documents from a vector database before generating a final response.
-
-This significantly improves answer accuracy while reducing hallucinations.
+- [Overview](#-overview)
+- [Architecture](#️-architecture)
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [Technologies](#️-technologies)
+- [Pipeline](#-pipeline)
+- [Installation](#-installation)
+- [Environment Variables](#-environment-variables)
+- [Usage](#️-usage)
+- [Example](#-example)
+- [How It Works](#-how-it-works)
+- [Future Improvements](#-future-improvements)
+- [License](#-license)
+- [Author](#-author)
 
 ---
 
-# 🏗️ Architecture
+## 📖 Overview
+
+This project demonstrates how to build a conversational AI assistant powered by the Retrieval-Augmented Generation (RAG) architecture.
+
+Instead of relying only on the knowledge stored inside the language model, the chatbot first retrieves the most relevant FAQ documents from a vector database before generating a final response. This significantly improves answer accuracy while reducing hallucinations.
+
+---
+
+## 🏗️ Architecture
 
 <p align="center">
 <img src="customer_RAG.png" alt="Customer Support RAG Architecture" width="90%">
 </p>
 
-The architecture above illustrates the complete RAG pipeline implemented in this project.
+The diagram above illustrates the complete RAG pipeline implemented in this project — from FAQ ingestion to answer generation.
 
 ---
 
-# ✨ Features
+## ✨ Features
 
 - Load FAQ dataset from Hugging Face
 - Convert data into LangChain Documents
@@ -47,7 +64,7 @@ The architecture above illustrates the complete RAG pipeline implemented in this
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 RAG_customer_support/
@@ -60,13 +77,9 @@ RAG_customer_support/
 └── README.md
 ```
 
-<p align="center">
-<img src="FLOW.png" alt="FLOW" width="90%">
-</p>
-
 ---
 
-# ⚙️ Technologies
+## ⚙️ Technologies
 
 - Python
 - LangChain
@@ -77,7 +90,11 @@ RAG_customer_support/
 
 ---
 
-# 📊 Pipeline
+## 📊 Pipeline
+
+<p align="center">
+<img src="FLOW.png" alt="RAG Pipeline Flow" width="90%">
+</p>
 
 ```text
 HuggingFace Dataset
@@ -103,36 +120,34 @@ Answer Generation
 
 ---
 
-# 🚀 Installation
+## 🚀 Installation
 
-Clone the repository
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/your_username/RAG_customer_support.git
+git clone https://github.com/amine-LabsCraft/RAG_customer_support.git
 cd RAG_customer_support
 ```
 
-Create a virtual environment
+**2. Create a virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-Activate it
+**3. Activate it**
 
-### Windows
-
+Windows:
 ```bash
 venv\Scripts\activate
 ```
 
-### Linux / macOS
-
+Linux / macOS:
 ```bash
 source venv/bin/activate
 ```
 
-Install dependencies
+**4. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
@@ -140,9 +155,9 @@ pip install -r requirements.txt
 
 ---
 
-# 🔑 Environment Variables
+## 🔑 Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
@@ -150,19 +165,18 @@ OPENAI_API_KEY=your_openai_api_key
 
 ---
 
-# ▶️ Run the Project
+## ▶️ Usage
+
+Run the chatbot:
 
 ```bash
 python cust_supp.py
 ```
 
----
-
-# 💬 Example
+### Example
 
 ```text
 You : How can I pay?
-
 Bot :
 You can pay using Visa, Mastercard, PayPal,
 or any other supported payment method.
@@ -170,7 +184,7 @@ or any other supported payment method.
 
 ---
 
-# 🧠 How it Works
+## 🧠 How It Works
 
 1. Load the FAQ dataset.
 2. Convert each FAQ into a LangChain `Document`.
@@ -183,29 +197,35 @@ or any other supported payment method.
 
 ---
 
-# 🚧 Future Improvements
+## 🚧 Future Improvements
 
-- Streamlit Web Interface
-- FastAPI REST API
-- Docker Support
-- ChromaDB Integration
-- Pinecone Integration
-- Hybrid Search
-- Re-ranking Models
-- Source Citation
-- GPT-4.1 / GPT-5 Support
-- Multi-user Sessions
-
----
-
-# 📄 License
-
-This project is released under the MIT License.
+- [ ] Streamlit Web Interface
+- [ ] FastAPI REST API
+- [ ] Docker Support
+- [ ] ChromaDB Integration
+- [ ] Pinecone Integration
+- [ ] Hybrid Search
+- [ ] Re-ranking Models
+- [ ] Source Citation
+- [ ] GPT-4.1 / GPT-5 Support
+- [ ] Multi-user Sessions
 
 ---
 
-# 👨‍💻 Author
+## 📄 License
 
-**Amine AIT ALI**
+This project is distributed under the **MIT License**.
+
+---
+
+<div align="center">
+
+**Customer Support FAQ Chatbot (RAG)**
+*by* **Amine Ait Ali** · Data & AI Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
+[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
 
 If you found this repository useful, please consider giving it a ⭐ on GitHub.
+
+</div>
