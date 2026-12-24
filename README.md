@@ -1,132 +1,164 @@
-# 🤖 Customer Support FAQ Chatbot (RAG)
+<p align="center">
+  <img src="docs/images/hero.svg" alt="Customer Support FAQ Chatbot: a question comes in, two of 200 FAQs are retrieved, the bot answers" width="100%">
+</p>
 
 <p align="center">
-
-![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
-![LangChain](https://img.shields.io/badge/LangChain-Framework-green)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--3.5-black)
-![FAISS](https://img.shields.io/badge/FAISS-Vector%20Database-orange)
-![License](https://img.shields.io/badge/License-MIT-red)
-
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/LangChain-Framework-green" alt="LangChain">
+  <img src="https://img.shields.io/badge/OpenAI-GPT--3.5-black" alt="OpenAI GPT-3.5">
+  <img src="https://img.shields.io/badge/FAISS-Vector%20Database-orange" alt="FAISS vector database">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-red" alt="MIT License"></a>
 </p>
+
+<p align="center">
+  <a href="#-overview">Overview</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-ask-the-bot">Ask the bot</a> ·
+  <a href="#-look-under-the-hood">Under the hood</a> ·
+  <a href="#-installation">Installation</a> ·
+  <a href="#-usage">Usage</a> ·
+  <a href="#-author">Author</a>
+</p>
+
+# 🤖 Customer Support FAQ Chatbot (RAG)
 
 > A Retrieval-Augmented Generation (RAG) chatbot built with **LangChain**, **OpenAI**, **FAISS**, and **Hugging Face Datasets** to answer customer support questions using semantic search.
 
----
+### Where to start?
 
-## 📋 Table of Contents
-
-- [Overview](#-overview)
-- [Architecture](#️-architecture)
-- [Features](#-features)
-- [Project Structure](#-project-structure)
-- [Technologies](#️-technologies)
-- [Pipeline](#-pipeline)
-- [Installation](#-installation)
-- [Environment Variables](#-environment-variables)
-- [Usage](#️-usage)
-- [Example](#-example)
-- [How It Works](#-how-it-works)
-- [Future Improvements](#-future-improvements)
-- [License](#-license)
-- [Author](#-author)
-
----
+| You want to… | Go straight to |
+|---|---|
+| 👀 get the idea in one picture | [How it works](#-how-it-works) |
+| 💬 see what the bot knows | [Ask the bot](#-ask-the-bot) |
+| 🧩 test your RAG reflexes | [Look under the hood](#-look-under-the-hood) |
+| 🚀 run it on your machine | [Installation](#-installation) |
 
 ## 📖 Overview
 
-This project demonstrates how to build a conversational AI assistant powered by the Retrieval-Augmented Generation (RAG) architecture.
+A language model alone answers from memory, and it can make things up. This chatbot checks first: it searches a vector database for the most relevant FAQ entries, then hands them to the model as context for its answer.
 
-Instead of relying only on the knowledge stored inside the language model, the chatbot first retrieves the most relevant FAQ documents from a vector database before generating a final response. This significantly improves answer accuracy while reducing hallucinations.
+- Loads a FAQ dataset from Hugging Face and turns each entry into a LangChain document
+- Creates semantic embeddings with OpenAI and stores them in FAISS
+- Retrieves the two closest entries for every question
+- Writes the answer with GPT-3.5 Turbo, based on those entries
+- Keeps the conversation history, so follow-up questions make sense
 
----
-
-## 🏗️ Architecture
+## 🧠 How It Works
 
 <p align="center">
-<img src="customer_RAG.png" alt="Customer Support RAG Architecture" width="90%">
+  <img src="FLOW.png" alt="RAG flow: FAQ dataset, documents, embeddings, FAISS, retriever, GPT-3.5 Turbo, answer, with conversation memory" width="85%">
 </p>
 
-The diagram above illustrates the complete RAG pipeline implemented in this project — from FAQ ingestion to answer generation.
+| Step | What happens | In the code |
+|:---:|---|---|
+| 1 | Load the 200 FAQs from Hugging Face | [line 5](cust_supp.py#L5) |
+| 2 | Turn each FAQ into a LangChain `Document` | [lines 28–33](cust_supp.py#L28-L33) |
+| 3 | Embed them with OpenAI and store them in FAISS | [lines 62–70](cust_supp.py#L62-L70) |
+| 4 | Retrieve the two closest FAQs | [line 75](cust_supp.py#L75) |
+| 5 | Let GPT-3.5 Turbo write the answer from them | [line 91](cust_supp.py#L91) |
+| 6 | Remember the exchange for the next question | [line 109](cust_supp.py#L109) |
 
----
+<details>
+<summary><b>See the full project poster (in French)</b></summary>
 
-## ✨ Features
+<p align="center">
+  <img src="customer_RAG.png" alt="Project poster in French: overview, features, architecture, installation and usage" width="90%">
+</p>
 
-- Load FAQ dataset from Hugging Face
-- Convert data into LangChain Documents
-- Generate semantic embeddings using OpenAI
-- Store embeddings in FAISS
-- Perform semantic similarity search
-- Retrieve the Top-K relevant documents
-- Generate contextual responses using GPT-3.5 Turbo
-- Maintain conversation history
+</details>
 
----
+## 💬 Ask the Bot
+
+Here are three questions from its FAQ. Guess the store's policy, then open the answer.
+
+<details>
+<summary><b>What payment methods do you accept?</b></summary>
+
+> We accept major credit cards, debit cards, and PayPal as payment methods for online orders.
+
+</details>
+
+<details>
+<summary><b>Can I cancel my order?</b></summary>
+
+> You can cancel your order if it has not been shipped yet. Please contact our customer support team with your order details, and we will assist you with the cancellation process.
+
+</details>
+
+<details>
+<summary><b>How can I track my order?</b></summary>
+
+> You can track your order by logging into your account and navigating to the 'Order History' section. There, you will find the tracking information for your shipment.
+
+</details>
+
+These are the FAQ entries themselves. The bot rephrases them, so its wording can vary.
+
+## 🧩 Look Under the Hood
+
+Three questions about the code. Think first, then click.
+
+**1. The off-topic question.** You ask about the weather, which is not in the FAQ. What does the retriever return?
+
+<details>
+<summary><b>Show the answer</b></summary>
+
+> Two FAQs, as always. It returns the two closest entries, even when neither is truly relevant, because the script sets no minimum score. The model then has to notice that they don't help. → [line 75](cust_supp.py#L75)
+
+</details>
+
+**2. The skipped step.** The script does not embed the 200 FAQs when you run it. Why not?
+
+<details>
+<summary><b>Show the answer</b></summary>
+
+> The repository already contains the index, in `vector_db/`. If that folder exists, the script loads it. If you delete it, the script builds a new one. Only load an index you trust: opening it relies on Python's pickle format, which can run code. → [lines 62–70](cust_supp.py#L62-L70)
+
+</details>
+
+**3. The vague follow-up.** You ask about refunds, then type "and how long does it take?". How can the bot know what "it" is?
+
+<details>
+<summary><b>Show the answer</b></summary>
+
+> The script sends the past exchanges along with each question. LangChain uses them to rewrite the follow-up as a complete question, then searches the FAQ. → [lines 103–109](cust_supp.py#L103-L109)
+
+</details>
+
+## 🔧 Technologies
+
+| Tool | Its job here |
+|---|---|
+| **Python** | Runs the whole pipeline |
+| **LangChain** | Connects documents, retriever, model and memory |
+| **OpenAI API** | Creates the embeddings and writes the answers |
+| **FAISS** | Stores the vectors and finds the closest ones |
+| **Hugging Face Datasets** | Provides the [customer support FAQ](https://huggingface.co/datasets/MakTek/Customer_support_faqs_dataset) |
+| **python-dotenv** | Reads the API key from `.env` |
 
 ## 📂 Project Structure
 
 ```text
-RAG_customer_support/
+customer-support-ai/
 │
-├── customer_RAG.png
-├── cust_supp.py
-├── vector_db/
-├── .env
-├── requirements.txt
+├── cust_supp.py        # The chatbot
+├── vector_db/          # FAISS index, ready to use
+├── requirements.txt    # Dependencies
+├── .env.example        # Template for your API key
+├── FLOW.png            # RAG flow diagram
+├── customer_RAG.png    # Project poster
+├── docs/images/        # README visuals
+├── LICENSE
 └── README.md
 ```
-
----
-
-## ⚙️ Technologies
-
-- Python
-- LangChain
-- OpenAI API
-- FAISS
-- Hugging Face Datasets
-- python-dotenv
-
----
-
-## 📊 Pipeline
-
-<p align="center">
-<img src="FLOW.png" alt="RAG Pipeline Flow" width="90%">
-</p>
-
-```text
-HuggingFace Dataset
-        │
-        ▼
-Document Preparation
-        │
-        ▼
-OpenAI Embeddings
-        │
-        ▼
-FAISS Vector Database
-        │
-        ▼
-Retriever (Top-K)
-        │
-        ▼
-GPT-3.5 Turbo
-        │
-        ▼
-Answer Generation
-```
-
----
 
 ## 🚀 Installation
 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/amine-LabsCraft/RAG_customer_support.git
-cd RAG_customer_support
+git clone https://github.com/amine-LabsCraft/customer-support-ai.git
+cd customer-support-ai
 ```
 
 **2. Create a virtual environment**
@@ -153,9 +185,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
----
-
-## 🔑 Environment Variables
+**5. Add your OpenAI key**
 
 Create a `.env` file in the project root:
 
@@ -163,9 +193,7 @@ Create a `.env` file in the project root:
 OPENAI_API_KEY=your_openai_api_key
 ```
 
----
-
-## ▶️ Usage
+## 💻 Usage
 
 Run the chatbot:
 
@@ -173,29 +201,14 @@ Run the chatbot:
 python cust_supp.py
 ```
 
-### Example
+Then ask your question. Type `quit`, `q` or `bye` to leave.
 
 ```text
-You : How can I pay?
-Bot :
-You can pay using Visa, Mastercard, PayPal,
-or any other supported payment method.
+You: What payment methods do you accept?
+Bot: We accept major credit cards, debit cards, and PayPal.
+You: quit
+Bot: bye
 ```
-
----
-
-## 🧠 How It Works
-
-1. Load the FAQ dataset.
-2. Convert each FAQ into a LangChain `Document`.
-3. Generate embeddings using OpenAI.
-4. Store embeddings in FAISS.
-5. Retrieve the Top-K most relevant documents.
-6. Build the prompt with retrieved context.
-7. GPT-3.5 Turbo generates the answer.
-8. Store the conversation history for contextual interactions.
-
----
 
 ## 🚧 Future Improvements
 
@@ -210,22 +223,23 @@ or any other supported payment method.
 - [ ] GPT-4.1 / GPT-5 Support
 - [ ] Multi-user Sessions
 
----
+## 👋 Author
 
-## 📄 License
+<p align="center">
+  <img src="docs/images/signature.svg" alt="End of the chat. Who built this? Amine Ait Ali, Data and AI Engineer. Can I reuse it? Yes, MIT License. Quit. Bye." width="100%">
+</p>
 
-This project is distributed under the **MIT License**.
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft"><img src="docs/images/card_github.svg" alt="Amine Ait Ali on GitHub" width="32%"></a>
+  <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/images/card_portfolio.svg" alt="Amine Ait Ali's portfolio" width="32%"></a>
+  <a href="LICENSE"><img src="docs/images/card_license.svg" alt="MIT License" width="32%"></a>
+</p>
 
----
+<p align="center">
+  <b>Amine Ait Ali</b>: <a href="https://github.com/amine-LabsCraft">GitHub</a>, <a href="https://amine-aitali-5752.netlify.app/">portfolio</a><br>
+  Released under the <a href="LICENSE">MIT License</a>
+</p>
 
-<div align="center">
-
-**Customer Support FAQ Chatbot (RAG)**
-*by* **Amine Ait Ali** · Data & AI Engineer
-
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
-
-If you found this repository useful, please consider giving it a ⭐ on GitHub.
-
-</div>
+<p align="center">
+  <sub>If this repository helped you, a ⭐ on GitHub is always welcome.</sub>
+</p>
